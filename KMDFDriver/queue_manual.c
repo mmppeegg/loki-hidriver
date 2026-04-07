@@ -65,6 +65,11 @@ QueueManualSendReport(
         hidXferPacket.reportBuffer[0] = hidXferPacket.reportId;
         inputReportRequiredSize = sizeof(HID_KEYBOARD_INPUT_REPORT);
         break;
+    case REPORT_ID_CONSUMER_OUTPUT:
+        hidXferPacket.reportId = REPORT_ID_CONSUMER_INPUT;
+        hidXferPacket.reportBuffer[0] = hidXferPacket.reportId;
+        inputReportRequiredSize = sizeof(HID_CONSUMER_INPUT_REPORT);
+        break;
     default:
         status = STATUS_INVALID_PARAMETER;
         return status;
